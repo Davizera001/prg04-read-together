@@ -1,0 +1,1000 @@
+{
+ "users": [
+  {
+   "id": 1,
+   "name": "Lucas Mendes",
+   "username": "lucasmendes",
+   "bio": "Leitor de clássicos e ficção científica. Sempre com um livro na mochila.",
+   "createdAt": "2023-03-15T10:00:00",
+   "email": "lucas@email.com"
+  },
+  {
+   "id": 2,
+   "name": "Mariana Silva",
+   "username": "mariana_silva",
+   "bio": "Literatura brasileira é meu lugar favorito.",
+   "createdAt": "2023-05-02T09:30:00",
+   "email": "mariana@email.com"
+  },
+  {
+   "id": 3,
+   "name": "Pedro Santos",
+   "username": "pedrosantos",
+   "bio": "Existencialismo, distopias e café.",
+   "createdAt": "2022-09-20T14:00:00",
+   "email": "pedro@email.com"
+  },
+  {
+   "id": 4,
+   "name": "Ana Paula",
+   "username": "anapaula",
+   "bio": "Professora de literatura e leitora voraz.",
+   "createdAt": "2024-01-11T08:15:00",
+   "email": "ana@email.com"
+  },
+  {
+   "id": 5,
+   "name": "Carlos Mendonça",
+   "username": "carlosm",
+   "bio": "Realismo mágico, sempre.",
+   "createdAt": "2023-08-30T18:45:00",
+   "email": "carlos@email.com"
+  },
+  {
+   "id": 6,
+   "name": "João Pedro",
+   "username": "joaopedro",
+   "bio": "",
+   "createdAt": "2025-02-14T11:20:00",
+   "email": "joao@email.com"
+  },
+  {
+   "id": 7,
+   "name": "Beatriz Lima",
+   "username": "bia_lima",
+   "bio": "Leio de tudo um pouco, principalmente poesia.",
+   "createdAt": "2024-06-05T16:10:00",
+   "email": "bia@email.com"
+  },
+  {
+   "id": 8,
+   "name": "Rafael Costa",
+   "username": "rafaelcosta",
+   "bio": "Clube do livro aos sábados.",
+   "createdAt": "2022-11-18T20:00:00",
+   "email": "rafael@email.com"
+  }
+ ],
+ "books": [
+  {
+   "id": 1,
+   "title": "Dom Casmurro",
+   "author": "Machado de Assis",
+   "isbn": "9788535911664",
+   "year": 1899,
+   "pages": 256,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-02T10:00:00",
+   "description": "Bentinho, já maduro, revisita a juventude e o amor por Capitu para decidir se foi traído pelo melhor amigo. Um dos romances mais ambíguos da literatura brasileira.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 2,
+   "title": "O Estrangeiro",
+   "author": "Albert Camus",
+   "isbn": "9788525041940",
+   "year": 1942,
+   "pages": 120,
+   "categories": [
+    "Ficção",
+    "Clássicos",
+    "Filosofia"
+   ],
+   "createdAt": "2026-01-03T10:00:00",
+   "description": "Em Argel, Meursault recebe a notícia da morte de sua mãe. No dia seguinte, vai à praia, reencontra uma antiga colega e envolve-se em um crime absurdo na praia. Uma das maiores obras do existencialismo.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 3,
+   "title": "1984",
+   "author": "George Orwell",
+   "isbn": "9788535914849",
+   "year": 1949,
+   "pages": 416,
+   "categories": [
+    "Ficção",
+    "Clássicos",
+    "Sci-Fi"
+   ],
+   "createdAt": "2026-01-04T10:00:00",
+   "description": "Em um Estado totalitário que vigia tudo e todos, Winston Smith ousa pensar por conta própria e registrar suas ideias em um diário. Uma distopia sobre poder, linguagem e verdade.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 4,
+   "title": "O Pequeno Príncipe",
+   "author": "Antoine de Saint-Exupéry",
+   "isbn": "9788522031450",
+   "year": 1943,
+   "pages": 96,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-05T10:00:00",
+   "description": "Um aviador perdido no deserto conhece um menino vindo de outro planeta. Uma fábula sobre amizade, amor e o olhar das crianças.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 5,
+   "title": "Grande Sertão: Veredas",
+   "author": "Guimarães Rosa",
+   "isbn": "9788520925270",
+   "year": 1956,
+   "pages": 624,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-06T10:00:00",
+   "description": "Riobaldo, ex-jagunço, narra sua vida e seu amor por Diadorim em uma travessia pelo sertão, entre pactos, guerras e dúvidas.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 6,
+   "title": "A Metamorfose",
+   "author": "Franz Kafka",
+   "isbn": "9788572327749",
+   "year": 1915,
+   "pages": 96,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-07T10:00:00",
+   "description": "Gregor Samsa acorda transformado em um inseto monstruoso e vê a família se afastar. Uma novela sobre alienação e isolamento.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 7,
+   "title": "Ensaio Sobre a Cegueira",
+   "author": "José Saramago",
+   "isbn": "9788535902778",
+   "year": 1995,
+   "pages": 312,
+   "categories": [
+    "Ficção"
+   ],
+   "createdAt": "2026-01-08T10:00:00",
+   "description": "Uma epidemia de cegueira branca se espalha por uma cidade e expõe o melhor e o pior das pessoas.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 8,
+   "title": "Cem Anos de Solidão",
+   "author": "Gabriel García Márquez",
+   "isbn": "9788501012456",
+   "year": 1967,
+   "pages": 448,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-09T10:00:00",
+   "description": "A saga da família Buendía em Macondo, entre amores, guerras e profecias, ao longo de sete gerações.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 9,
+   "title": "Memórias Póstumas de Brás Cubas",
+   "author": "Machado de Assis",
+   "isbn": "9788535911879",
+   "year": 1881,
+   "pages": 272,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-10T10:00:00",
+   "description": "Um defunto-autor conta a própria vida com ironia e desprezo pelas convenções sociais.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 10,
+   "title": "A Revolução dos Bichos",
+   "author": "George Orwell",
+   "isbn": "9788535909555",
+   "year": 1945,
+   "pages": 152,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-11T10:00:00",
+   "description": "Os animais de uma fazenda expulsam os humanos e tentam construir uma sociedade igualitária, até que alguns se tornam mais iguais que outros.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 11,
+   "title": "O Processo",
+   "author": "Franz Kafka",
+   "isbn": "9788535931242",
+   "year": 1925,
+   "pages": 288,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-12T10:00:00",
+   "description": "Josef K. é preso e julgado por um crime que nunca lhe é explicado. Um retrato sufocante da burocracia.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 12,
+   "title": "Vidas Secas",
+   "author": "Graciliano Ramos",
+   "isbn": "9788501061584",
+   "year": 1938,
+   "pages": 176,
+   "categories": [
+    "Ficção",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-13T10:00:00",
+   "description": "A família de retirantes de Fabiano luta contra a seca e a miséria no sertão nordestino.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 13,
+   "title": "Fahrenheit 451",
+   "author": "Ray Bradbury",
+   "isbn": "9788525056047",
+   "year": 1953,
+   "pages": 216,
+   "categories": [
+    "Ficção",
+    "Sci-Fi"
+   ],
+   "createdAt": "2026-01-14T10:00:00",
+   "description": "Em um futuro em que os livros são proibidos, o bombeiro Montag, encarregado de queimá-los, começa a questionar o próprio trabalho.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 14,
+   "title": "Duna",
+   "author": "Frank Herbert",
+   "isbn": "9788576573135",
+   "year": 1965,
+   "pages": 680,
+   "categories": [
+    "Ficção",
+    "Sci-Fi"
+   ],
+   "createdAt": "2026-01-15T10:00:00",
+   "description": "Paul Atreides muda-se para o planeta desértico Arrakis, única fonte da especiaria mais valiosa do universo, e se vê no centro de uma disputa de poder.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 15,
+   "title": "Sapiens: Uma Breve História da Humanidade",
+   "author": "Yuval Noah Harari",
+   "isbn": "9788525432186",
+   "year": 2011,
+   "pages": 464,
+   "categories": [
+    "Não-Ficção"
+   ],
+   "createdAt": "2026-01-16T10:00:00",
+   "description": "Um panorama da história da nossa espécie, da Revolução Cognitiva aos dias de hoje.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 16,
+   "title": "A Rosa do Povo",
+   "author": "Carlos Drummond de Andrade",
+   "isbn": "9788535915082",
+   "year": 1945,
+   "pages": 224,
+   "categories": [
+    "Poesia",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-17T10:00:00",
+   "description": "Coletânea de poemas que une lirismo e consciência social, escrita durante a Segunda Guerra Mundial.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 17,
+   "title": "O Diário de Anne Frank",
+   "author": "Anne Frank",
+   "isbn": "9788501061553",
+   "year": 1947,
+   "pages": 352,
+   "categories": [
+    "Biografias",
+    "Não-Ficção"
+   ],
+   "createdAt": "2026-01-18T10:00:00",
+   "description": "O diário de uma adolescente judia escondida em Amsterdã durante a ocupação nazista.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  },
+  {
+   "id": 18,
+   "title": "Assim Falou Zaratustra",
+   "author": "Friedrich Nietzsche",
+   "isbn": "9788572326414",
+   "year": 1883,
+   "pages": 400,
+   "categories": [
+    "Filosofia",
+    "Clássicos"
+   ],
+   "createdAt": "2026-01-19T10:00:00",
+   "description": "Nietzsche narra a jornada de Zaratustra, que desce da montanha para anunciar o além-do-homem.",
+   "coverUrl": "/images/capas/capa-padrao.svg"
+  }
+ ],
+ "reviews": [
+  {
+   "id": 1,
+   "userId": 1,
+   "bookId": 2,
+   "rating": 4,
+   "comment": "Livre e direto: Camus consegue transmitir o absurdo da condição humana de forma simples e devastadora.",
+   "createdAt": "2025-03-12T20:10:00"
+  },
+  {
+   "id": 2,
+   "userId": 1,
+   "bookId": 3,
+   "rating": 5,
+   "comment": "Impactante e assustadoramente atual. O controle da informação e a vigilância são retratados com uma precisão que ainda causa arrepios.",
+   "createdAt": "2025-03-10T21:00:00"
+  },
+  {
+   "id": 3,
+   "userId": 1,
+   "bookId": 1,
+   "rating": 5,
+   "comment": "Uma narrativa genial sobre ciúme e perspectiva. Capitu falou ou o Bentinho é a verdadeira protagonista.",
+   "createdAt": "2025-03-01T19:30:00"
+  },
+  {
+   "id": 4,
+   "userId": 1,
+   "bookId": 6,
+   "rating": 4,
+   "comment": "Curto e perturbador. A transformação de Gregor é só o começo do desconforto.",
+   "createdAt": "2025-02-20T18:00:00"
+  },
+  {
+   "id": 5,
+   "userId": 1,
+   "bookId": 8,
+   "rating": 5,
+   "comment": "Macondo entra na cabeça e não sai. Cada geração repete os mesmos erros com novos nomes.",
+   "createdAt": "2025-02-11T22:15:00"
+  },
+  {
+   "id": 6,
+   "userId": 1,
+   "bookId": 12,
+   "rating": 4,
+   "comment": "Prosa seca como a paisagem. A cena da cachorra Baleia é de partir o coração.",
+   "createdAt": "2025-01-28T17:40:00"
+  },
+  {
+   "id": 7,
+   "userId": 1,
+   "bookId": 13,
+   "rating": 4,
+   "comment": "Distopia sobre livros que parece mais próxima a cada ano.",
+   "createdAt": "2025-01-15T20:20:00"
+  },
+  {
+   "id": 8,
+   "userId": 1,
+   "bookId": 4,
+   "rating": 5,
+   "comment": "Parece infantil, mas cada releitura revela algo novo sobre amizade e perda.",
+   "createdAt": "2025-01-05T09:10:00"
+  },
+  {
+   "id": 9,
+   "userId": 1,
+   "bookId": 7,
+   "rating": 4,
+   "comment": "Desconfortável do começo ao fim, e é isso que o torna necessário.",
+   "createdAt": "2024-12-20T21:30:00"
+  },
+  {
+   "id": 10,
+   "userId": 2,
+   "bookId": 2,
+   "rating": 5,
+   "comment": "Uma obra-prima absoluta sobre o absurdo e a condição humana. A escrita de Camus é seca, precisa e cortante, inesquecível.",
+   "createdAt": "2026-02-14T19:00:00"
+  },
+  {
+   "id": 11,
+   "userId": 3,
+   "bookId": 2,
+   "rating": 4,
+   "comment": "Inquietante e existencialista. Meursault é um personagem complexo em sua aparente indiferença.",
+   "createdAt": "2026-02-10T20:30:00"
+  },
+  {
+   "id": 12,
+   "userId": 4,
+   "bookId": 2,
+   "rating": 4,
+   "comment": "Uma obra profunda sobre o absurdo e a condição humana.",
+   "createdAt": "2026-03-02T08:45:00"
+  },
+  {
+   "id": 13,
+   "userId": 5,
+   "bookId": 3,
+   "rating": 5,
+   "comment": "O clássico de Orwell continua mais atual do que nunca.",
+   "createdAt": "2026-03-04T13:00:00"
+  },
+  {
+   "id": 14,
+   "userId": 2,
+   "bookId": 1,
+   "rating": 5,
+   "comment": "A ambiguidade fascinante de Bentinho e Capitu continua rendendo debate.",
+   "createdAt": "2026-03-05T21:10:00"
+  },
+  {
+   "id": 15,
+   "userId": 3,
+   "bookId": 3,
+   "rating": 5,
+   "comment": "Leitura obrigatória. O duplipensar é assustador de tão bem construído.",
+   "createdAt": "2026-01-22T19:45:00"
+  },
+  {
+   "id": 16,
+   "userId": 6,
+   "bookId": 3,
+   "rating": 4,
+   "comment": "Denso, mas vale cada página.",
+   "createdAt": "2026-01-30T12:00:00"
+  },
+  {
+   "id": 17,
+   "userId": 7,
+   "bookId": 1,
+   "rating": 4,
+   "comment": "Machado entrega ironia e ambiguidade em capítulos curtíssimos.",
+   "createdAt": "2026-02-02T15:30:00"
+  },
+  {
+   "id": 18,
+   "userId": 8,
+   "bookId": 1,
+   "rating": 5,
+   "comment": "Releio a cada dois anos e sempre percebo algo novo.",
+   "createdAt": "2026-02-18T10:20:00"
+  },
+  {
+   "id": 19,
+   "userId": 2,
+   "bookId": 5,
+   "rating": 5,
+   "comment": "Linguagem inventiva e uma travessia inesquecível pelo sertão.",
+   "createdAt": "2026-01-12T16:00:00"
+  },
+  {
+   "id": 20,
+   "userId": 3,
+   "bookId": 5,
+   "rating": 4,
+   "comment": "Exige paciência, mas recompensa com uma das vozes mais originais da nossa literatura.",
+   "createdAt": "2026-01-25T18:10:00"
+  },
+  {
+   "id": 21,
+   "userId": 4,
+   "bookId": 7,
+   "rating": 5,
+   "comment": "Saramago constrói uma alegoria cruel sobre o que nos torna humanos.",
+   "createdAt": "2026-02-25T21:00:00"
+  },
+  {
+   "id": 22,
+   "userId": 5,
+   "bookId": 8,
+   "rating": 5,
+   "comment": "Realismo mágico no seu ponto mais alto.",
+   "createdAt": "2026-03-08T07:50:00"
+  },
+  {
+   "id": 23,
+   "userId": 6,
+   "bookId": 8,
+   "rating": 5,
+   "comment": "Uma saga familiar que mistura fantasia e história com maestria.",
+   "createdAt": "2026-02-27T22:00:00"
+  },
+  {
+   "id": 24,
+   "userId": 7,
+   "bookId": 4,
+   "rating": 5,
+   "comment": "Um livro pequeno com uma mensagem enorme.",
+   "createdAt": "2026-01-18T14:25:00"
+  },
+  {
+   "id": 25,
+   "userId": 8,
+   "bookId": 4,
+   "rating": 4,
+   "comment": "Simples e delicado; ótimo para reler em fases diferentes da vida.",
+   "createdAt": "2026-02-08T11:00:00"
+  },
+  {
+   "id": 26,
+   "userId": 2,
+   "bookId": 6,
+   "rating": 5,
+   "comment": "Kafka em estado puro: absurdo, angústia e humor sombrio.",
+   "createdAt": "2026-03-01T20:00:00"
+  },
+  {
+   "id": 27,
+   "userId": 5,
+   "bookId": 6,
+   "rating": 4,
+   "comment": "Perturbador na medida certa.",
+   "createdAt": "2026-02-16T09:15:00"
+  },
+  {
+   "id": 28,
+   "userId": 3,
+   "bookId": 10,
+   "rating": 4,
+   "comment": "Sátira afiada que continua incômoda e atual.",
+   "createdAt": "2026-02-05T19:20:00"
+  },
+  {
+   "id": 29,
+   "userId": 4,
+   "bookId": 13,
+   "rating": 5,
+   "comment": "Bradbury entendeu cedo demais o que a distração faz com a gente.",
+   "createdAt": "2026-03-06T17:30:00"
+  },
+  {
+   "id": 30,
+   "userId": 6,
+   "bookId": 14,
+   "rating": 5,
+   "comment": "Construção de mundo impressionante, com política e ecologia entrelaçadas.",
+   "createdAt": "2026-01-29T23:00:00"
+  },
+  {
+   "id": 31,
+   "userId": 7,
+   "bookId": 15,
+   "rating": 4,
+   "comment": "Ótima visão geral, ainda que discutível em alguns pontos.",
+   "createdAt": "2026-02-12T13:40:00"
+  },
+  {
+   "id": 32,
+   "userId": 8,
+   "bookId": 17,
+   "rating": 5,
+   "comment": "Um relato íntimo e inesquecível.",
+   "createdAt": "2026-02-21T18:55:00"
+  },
+  {
+   "id": 33,
+   "userId": 2,
+   "bookId": 18,
+   "rating": 4,
+   "comment": "Poético e provocativo; pede leitura lenta.",
+   "createdAt": "2026-01-08T21:35:00"
+  },
+  {
+   "id": 34,
+   "userId": 5,
+   "bookId": 12,
+   "rating": 5,
+   "comment": "Graciliano diz em poucas páginas o que muitos não dizem em centenas.",
+   "createdAt": "2026-02-09T16:45:00"
+  },
+  {
+   "id": 35,
+   "userId": 4,
+   "bookId": 3,
+   "rating": 4,
+   "comment": "Um aviso que ninguém deveria ignorar.",
+   "createdAt": "2026-03-09T09:00:00"
+  }
+ ],
+ "likes": [
+  {
+   "userId": 3,
+   "reviewId": 10
+  },
+  {
+   "userId": 4,
+   "reviewId": 10
+  },
+  {
+   "userId": 5,
+   "reviewId": 10
+  },
+  {
+   "userId": 1,
+   "reviewId": 10
+  },
+  {
+   "userId": 6,
+   "reviewId": 10
+  },
+  {
+   "userId": 7,
+   "reviewId": 10
+  },
+  {
+   "userId": 2,
+   "reviewId": 11
+  },
+  {
+   "userId": 1,
+   "reviewId": 11
+  },
+  {
+   "userId": 5,
+   "reviewId": 11
+  },
+  {
+   "userId": 1,
+   "reviewId": 12
+  },
+  {
+   "userId": 1,
+   "reviewId": 13
+  },
+  {
+   "userId": 2,
+   "reviewId": 13
+  },
+  {
+   "userId": 3,
+   "reviewId": 13
+  },
+  {
+   "userId": 4,
+   "reviewId": 13
+  },
+  {
+   "userId": 3,
+   "reviewId": 14
+  },
+  {
+   "userId": 1,
+   "reviewId": 14
+  },
+  {
+   "userId": 4,
+   "reviewId": 15
+  },
+  {
+   "userId": 1,
+   "reviewId": 19
+  },
+  {
+   "userId": 3,
+   "reviewId": 19
+  },
+  {
+   "userId": 1,
+   "reviewId": 22
+  },
+  {
+   "userId": 2,
+   "reviewId": 22
+  },
+  {
+   "userId": 3,
+   "reviewId": 22
+  },
+  {
+   "userId": 1,
+   "reviewId": 23
+  },
+  {
+   "userId": 3,
+   "reviewId": 2
+  },
+  {
+   "userId": 5,
+   "reviewId": 2
+  },
+  {
+   "userId": 2,
+   "reviewId": 2
+  },
+  {
+   "userId": 3,
+   "reviewId": 1
+  },
+  {
+   "userId": 4,
+   "reviewId": 5
+  }
+ ],
+ "follows": [
+  {
+   "followerId": 1,
+   "followedId": 2
+  },
+  {
+   "followerId": 1,
+   "followedId": 3
+  },
+  {
+   "followerId": 1,
+   "followedId": 4
+  },
+  {
+   "followerId": 1,
+   "followedId": 5
+  },
+  {
+   "followerId": 1,
+   "followedId": 6
+  },
+  {
+   "followerId": 1,
+   "followedId": 7
+  },
+  {
+   "followerId": 1,
+   "followedId": 8
+  },
+  {
+   "followerId": 2,
+   "followedId": 1
+  },
+  {
+   "followerId": 3,
+   "followedId": 1
+  },
+  {
+   "followerId": 4,
+   "followedId": 1
+  },
+  {
+   "followerId": 5,
+   "followedId": 1
+  },
+  {
+   "followerId": 6,
+   "followedId": 1
+  },
+  {
+   "followerId": 7,
+   "followedId": 1
+  },
+  {
+   "followerId": 2,
+   "followedId": 3
+  },
+  {
+   "followerId": 3,
+   "followedId": 2
+  },
+  {
+   "followerId": 4,
+   "followedId": 2
+  },
+  {
+   "followerId": 5,
+   "followedId": 2
+  },
+  {
+   "followerId": 6,
+   "followedId": 2
+  },
+  {
+   "followerId": 7,
+   "followedId": 4
+  },
+  {
+   "followerId": 8,
+   "followedId": 3
+  },
+  {
+   "followerId": 2,
+   "followedId": 4
+  }
+ ],
+ "library": [
+  {
+   "userId": 1,
+   "bookId": 1
+  },
+  {
+   "userId": 1,
+   "bookId": 2
+  },
+  {
+   "userId": 1,
+   "bookId": 3
+  },
+  {
+   "userId": 1,
+   "bookId": 4
+  },
+  {
+   "userId": 1,
+   "bookId": 5
+  },
+  {
+   "userId": 1,
+   "bookId": 6
+  },
+  {
+   "userId": 1,
+   "bookId": 7
+  },
+  {
+   "userId": 1,
+   "bookId": 8
+  },
+  {
+   "userId": 1,
+   "bookId": 9
+  },
+  {
+   "userId": 1,
+   "bookId": 10
+  },
+  {
+   "userId": 1,
+   "bookId": 11
+  },
+  {
+   "userId": 1,
+   "bookId": 12
+  },
+  {
+   "userId": 1,
+   "bookId": 13
+  },
+  {
+   "userId": 1,
+   "bookId": 14
+  },
+  {
+   "userId": 1,
+   "bookId": 15
+  },
+  {
+   "userId": 2,
+   "bookId": 1
+  },
+  {
+   "userId": 2,
+   "bookId": 2
+  },
+  {
+   "userId": 2,
+   "bookId": 3
+  },
+  {
+   "userId": 2,
+   "bookId": 5
+  },
+  {
+   "userId": 2,
+   "bookId": 6
+  },
+  {
+   "userId": 2,
+   "bookId": 8
+  },
+  {
+   "userId": 2,
+   "bookId": 18
+  },
+  {
+   "userId": 3,
+   "bookId": 2
+  },
+  {
+   "userId": 3,
+   "bookId": 3
+  },
+  {
+   "userId": 3,
+   "bookId": 5
+  },
+  {
+   "userId": 3,
+   "bookId": 10
+  },
+  {
+   "userId": 3,
+   "bookId": 11
+  },
+  {
+   "userId": 4,
+   "bookId": 2
+  },
+  {
+   "userId": 4,
+   "bookId": 4
+  },
+  {
+   "userId": 4,
+   "bookId": 7
+  },
+  {
+   "userId": 4,
+   "bookId": 13
+  },
+  {
+   "userId": 5,
+   "bookId": 3
+  },
+  {
+   "userId": 5,
+   "bookId": 6
+  },
+  {
+   "userId": 5,
+   "bookId": 8
+  },
+  {
+   "userId": 5,
+   "bookId": 12
+  },
+  {
+   "userId": 6,
+   "bookId": 3
+  },
+  {
+   "userId": 6,
+   "bookId": 8
+  },
+  {
+   "userId": 6,
+   "bookId": 14
+  },
+  {
+   "userId": 7,
+   "bookId": 1
+  },
+  {
+   "userId": 7,
+   "bookId": 4
+  },
+  {
+   "userId": 7,
+   "bookId": 15
+  },
+  {
+   "userId": 8,
+   "bookId": 1
+  },
+  {
+   "userId": 8,
+   "bookId": 4
+  },
+  {
+   "userId": 8,
+   "bookId": 17
+  }
+ ]
+}

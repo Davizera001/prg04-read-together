@@ -1,0 +1,23 @@
+# ===== Raiz do repositório (prg04-read-together) =====
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de entrega e temporários
+*.zip
+*.tmp
+*.bak
+
+# Variáveis de ambiente e segredos (nunca commitar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editores (configurações pessoais)
+.idea/
+.vscode/
+*.iml

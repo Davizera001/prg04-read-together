@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="Capa padrão">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a41"/><stop offset="1" stop-color="#0f1826"/></linearGradient></defs>
+  <rect width="300" height="450" fill="url(#g)"/>
+  <rect x="14" y="14" width="272" height="422" rx="6" fill="none" stroke="#f2b254" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="none" stroke="#f2b254" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 190v100"/><path d="M150 195c-20-14-52-16-72-8v98c20-8 52-6 72 8"/><path d="M150 195c20-14 52-16 72-8v98c-20-8-52-6-72 8"/>
+  </g>
+  <text x="150" y="345" text-anchor="middle" fill="#8e9bb1" font-family="Georgia,serif" font-size="18">Capa indisponível</text>
+</svg>

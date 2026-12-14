@@ -1,0 +1,39 @@
+# ===== Backend (Spring Boot + Maven) =====
+
+# Build
+target/
+build/
+out/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.sts4/
+.springBeans
+
+# Segredos e configuração local (NUNCA commitar: contém a senha do banco)
+.env
+.env.*
+application-local.properties
+application-local.yml
+application-secret*.properties
+*.pem
+*.key
+application-postgres.properties
+
+# Logs e temporários
+*.log
+logs/
+HELP.md
+hs_err_pid*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
