@@ -63,7 +63,7 @@ export default function AppNavbar() {
           <div className="d-flex align-items-center gap-2 ms-lg-3">
             {isAuthenticated ? (
               <>
-                <Dropdown align="end">
+                <Dropdown align={{ lg: 'end' }}>
                   <Dropdown.Toggle variant="link" id="user-menu" className="user-toggle">
                     <Avatar user={user} size={36} />
                     <span className="d-none d-xl-inline ms-2">{user.name}</span>
