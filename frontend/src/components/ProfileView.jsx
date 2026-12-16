@@ -216,6 +216,28 @@ export default function ProfileView({ username, isOwnPage = false }) {
   );
 }
 
+function resizeImageToDataUrl(file, maxSize = 200) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/webp', 0.85));
+      };
+      img.onerror = () => reject(new Error('Arquivo de imagem inválido.'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
+    reader.readAsDataURL(file);
+  });
+}
+
 function EditProfileForm({ profile, onSaved }) {
   const [name, setName] = useState(profile.name);
   const [bio, setBio] = useState(profile.bio || '');
@@ -223,6 +245,22 @@ function EditProfileForm({ profile, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError('');
+    if (!file.type.startsWith('image/')) {
+      setError('Selecione um arquivo de imagem (PNG, JPG ou WebP).');
+      return;
+    }
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 200);
+      setAvatarUrl(dataUrl);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -250,20 +288,28 @@ function EditProfileForm({ profile, onSaved }) {
 
   return (
     <form className="rt-card p-4" onSubmit={submit} style={{ maxWidth: 640 }}>
-      <div className="d-flex align-items-center gap-3 mb-4">
-        <Avatar user={{ name, avatarUrl: avatarUrl.trim() || null }} size={64} />
+      <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <Avatar user={{ name, avatarUrl: avatarUrl.trim() || null }} size={72} />
         <div className="flex-grow-1">
-          <label htmlFor="ep-avatar" className="form-label mb-1">URL da foto de perfil</label>
+          <label htmlFor="ep-avatar-file" className="form-label mb-1">Foto de perfil (PNG / JPG)</label>
+          <div className="d-flex flex-wrap gap-2">
+            <label htmlFor="ep-avatar-file" className="btn btn-ghost btn-sm mb-0">
+              <i className="bi bi-upload me-2" aria-hidden="true" />Escolher do computador
+            </label>
+            {avatarUrl && (
+              <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setAvatarUrl('')}>
+                Remover foto
+              </button>
+            )}
+          </div>
           <input
-            id="ep-avatar"
-            type="url"
-            className="form-control"
-            value={avatarUrl}
-            maxLength={500}
-            onChange={(e) => setAvatarUrl(e.target.value)}
-            placeholder="https://exemplo.com/minha-foto.jpg"
+            id="ep-avatar-file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="d-none"
+            onChange={handleFileChange}
           />
-          <div className="form-text">Cole o link direto de uma imagem (ou deixe vazio para usar suas iniciais).</div>
+          <div className="form-text">A imagem é ajustada automaticamente para 200×200 px.</div>
         </div>
       </div>
 

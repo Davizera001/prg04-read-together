@@ -12,7 +12,7 @@ public class UserPutRequestDto {
     @Size(max = 500, message = "A biografia pode ter no máximo 500 caracteres.")
     private String bio;
 
-    @Size(max = 500, message = "A URL da foto de perfil pode ter no máximo 500 caracteres.")
+    @Size(max = 200000, message = "A imagem de perfil é muito grande.")
     private String avatarUrl;
 
     public UserPutRequestDto() {}
