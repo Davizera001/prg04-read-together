@@ -1,6 +1,7 @@
 package com.readtogether.book.controller;
 
 import com.readtogether.book.dto.BookGetResponseDto;
+import com.readtogether.book.dto.BookPostRequestDto;
 import com.readtogether.book.dto.StatsGetResponseDto;
 import com.readtogether.book.service.BookIService;
 import com.readtogether.review.dto.ReviewGetResponseDto;
@@ -35,6 +36,12 @@ public class BookController {
             @PageableDefault(size = 12, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
             @AuthenticationPrincipal Long meId) {
         return ResponseEntity.ok(bookService.findAll(search, category, pageable, meId));
+    }
+
+    @PostMapping("/books")
+    public ResponseEntity<BookGetResponseDto> createBook(@Valid @RequestBody BookPostRequestDto request,
+                                                         @AuthenticationPrincipal Long meId) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(bookService.createBook(meId, request));
     }
 
     @GetMapping("/books/{id}")

@@ -8,18 +8,19 @@ import AuthShell from '../components/AuthShell';
 
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const STRONG_PASSWORD_RE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,72}$/;
 
 function passwordStrength(p) {
   if (!p) return { pct: 0, label: '', cls: '' };
   let s = 0;
-  if (p.length >= 6) s++;
-  if (p.length >= 10) s++;
+  if (p.length >= 8) s++;
+  if (p.length >= 12) s++;
   if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
   if (/\d/.test(p)) s++;
   if (/[^A-Za-z0-9]/.test(p)) s++;
   if (s <= 2) return { pct: 33, label: 'Fraca', cls: 'weak' };
-  if (s === 3) return { pct: 60, label: 'Média', cls: 'medium' };
-  return { pct: s === 4 ? 80 : 100, label: 'Forte', cls: 'strong' };
+  if (s <= 4) return { pct: 66, label: 'Média', cls: 'medium' };
+  return { pct: 100, label: 'Forte', cls: 'strong' };
 }
 
 export default function Register() {
@@ -30,7 +31,9 @@ export default function Register() {
   const [form, setForm] = useState({ name: '', username: '', email: '', password: '', confirm: '' });
   const [terms, setTerms] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [usernameState, setUsernameState] = useState('idle'); // idle | invalid | checking | available | taken
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [legalModal, setLegalModal] = useState(null); // 'terms' | 'privacy' | null
+  const [usernameState, setUsernameState] = useState('idle');
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,7 +41,6 @@ export default function Register() {
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
   const strength = passwordStrength(form.password);
 
-  // API (opcional): GET /api/users/username/{username} -> verifica disponibilidade (com debounce)
   useEffect(() => {
     const u = form.username.trim().toLowerCase();
     if (!u) return setUsernameState('idle');
@@ -65,13 +67,14 @@ export default function Register() {
     if (!USERNAME_RE.test(form.username.trim().toLowerCase())) e.username = 'Use de 3 a 20 letras minúsculas, números ou "_".';
     else if (usernameState === 'taken') e.username = 'Este nome de usuário já está em uso.';
     if (!EMAIL_RE.test(form.email.trim())) e.email = 'Informe um e-mail válido.';
-    if (form.password.length < 6) e.password = 'A senha deve ter no mínimo 6 caracteres.';
+    if (!STRONG_PASSWORD_RE.test(form.password)) {
+      e.password = 'Use no mínimo 8 caracteres com maiúscula, minúscula, número e símbolo (ex.: @, #, !, .).';
+    }
     if (form.confirm !== form.password) e.confirm = 'As senhas não coincidem.';
     if (!terms) e.terms = 'Você precisa aceitar os termos para continuar.';
     return e;
   };
 
-  // API: POST /api/users  Corpo: { name, username, email, password }  (a confirmação de senha NÃO é enviada)
   const submit = async (ev) => {
     ev.preventDefault();
     setSubmitError('');
@@ -136,7 +139,7 @@ export default function Register() {
         <div className="mb-3">
           <label htmlFor="reg-password" className="form-label"><i className="bi bi-lock me-2" aria-hidden="true" />Senha</label>
           <div className="input-wrap">
-            <input id="reg-password" type={showPassword ? 'text' : 'password'} className={`form-control form-control-lg ${errors.password ? 'is-invalid' : ''}`} placeholder="Mínimo 6 caracteres" autoComplete="new-password" value={form.password} onChange={set('password')} />
+            <input id="reg-password" type={showPassword ? 'text' : 'password'} className={`form-control form-control-lg ${errors.password ? 'is-invalid' : ''}`} placeholder="Mín. 8 chars (Aa1@)" autoComplete="new-password" value={form.password} onChange={set('password')} />
             <button type="button" className="input-wrap__btn" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}>
               <i className={`bi ${showPassword ? 'bi-eye' : 'bi-eye-slash'}`} aria-hidden="true" />
             </button>
@@ -152,7 +155,12 @@ export default function Register() {
 
         <div className="mb-3">
           <label htmlFor="reg-confirm" className="form-label"><i className="bi bi-lock me-2" aria-hidden="true" />Confirmar senha</label>
-          <input id="reg-confirm" type={showPassword ? 'text' : 'password'} className={`form-control form-control-lg ${errors.confirm ? 'is-invalid' : ''}`} placeholder="Repita a senha" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} />
+          <div className="input-wrap">
+            <input id="reg-confirm" type={showConfirm ? 'text' : 'password'} className={`form-control form-control-lg ${errors.confirm ? 'is-invalid' : ''}`} placeholder="Repita a senha" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} />
+            <button type="button" className="input-wrap__btn" onClick={() => setShowConfirm((v) => !v)} aria-label={showConfirm ? 'Ocultar confirmação' : 'Mostrar confirmação'}>
+              <i className={`bi ${showConfirm ? 'bi-eye' : 'bi-eye-slash'}`} aria-hidden="true" />
+            </button>
+          </div>
           {fieldError('confirm')}
         </div>
 
@@ -160,8 +168,13 @@ export default function Register() {
           <input id="terms" type="checkbox" className="form-check-input" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
           <label htmlFor="terms" className="form-check-label">
             Li e concordo com os{' '}
-            <a href="#termos" className="rt-link-gold" onClick={(e) => e.preventDefault()}>Termos de Uso</a> e{' '}
-            <a href="#privacidade" className="rt-link-gold" onClick={(e) => e.preventDefault()}>Política de Privacidade</a>
+            <button type="button" className="btn btn-link p-0 align-baseline rt-link-gold" onClick={() => setLegalModal('terms')}>
+              Termos de Uso
+            </button>{' '}
+            e{' '}
+            <button type="button" className="btn btn-link p-0 align-baseline rt-link-gold" onClick={() => setLegalModal('privacy')}>
+              Política de Privacidade
+            </button>
           </label>
           {fieldError('terms')}
         </div>
@@ -176,6 +189,39 @@ export default function Register() {
           Já tem uma conta? <Link to="/login" className="rt-link-gold">Faça login</Link>
         </p>
       </form>
+
+      {legalModal && (
+        <div className="modal d-block" tabIndex="-1" role="dialog" style={{ backgroundColor: 'rgba(0,0,0,0.72)' }} onClick={() => setLegalModal(null)}>
+          <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content rt-card border-secondary">
+              <div className="modal-header border-secondary">
+                <h5 className="modal-title">
+                  {legalModal === 'terms' ? 'Termos de Uso — ReadTogether' : 'Política de Privacidade — ReadTogether'}
+                </h5>
+                <button type="button" className="btn-close btn-close-white" aria-label="Fechar" onClick={() => setLegalModal(null)} />
+              </div>
+              <div className="modal-body text-muted">
+                {legalModal === 'terms' ? (
+                  <>
+                    <p>O <strong>ReadTogether</strong> é uma plataforma social de catalogação e resenhas literárias desenvolvida como projeto acadêmico.</p>
+                    <p className="mb-0">Ao criar uma conta, você concorda em publicar avaliações respeitosas, não utilizar conteúdo ofensivo ou spam e manter suas credenciais de acesso em segurança.</p>
+                  </>
+                ) : (
+                  <>
+                    <p>Coletamos apenas os dados essenciais para o funcionamento do seu perfil de leitor: nome de exibição, nome de usuário, e-mail e sua senha criptografada (BCrypt).</p>
+                    <p className="mb-0">Seus dados nunca são comercializados e você pode editar seu perfil ou excluir suas avaliações a qualquer momento.</p>
+                  </>
+                )}
+              </div>
+              <div className="modal-footer border-secondary">
+                <button type="button" className="btn btn-gold btn-sm" onClick={() => { setTerms(true); setLegalModal(null); }}>
+                  Concordo e fechar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </AuthShell>
   );
 }

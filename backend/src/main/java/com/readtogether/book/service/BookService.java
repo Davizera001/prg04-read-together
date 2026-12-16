@@ -1,6 +1,7 @@
 package com.readtogether.book.service;
 
 import com.readtogether.book.dto.BookGetResponseDto;
+import com.readtogether.book.dto.BookPostRequestDto;
 import com.readtogether.book.dto.BookUserReviewSummaryDto;
 import com.readtogether.book.dto.StatsGetResponseDto;
 import com.readtogether.book.entity.Book;
@@ -9,8 +10,8 @@ import com.readtogether.book.repository.BookRepository;
 import com.readtogether.book.repository.UserBookRepository;
 import com.readtogether.infrastructure.exception.BusinessException;
 import com.readtogether.infrastructure.mapper.ObjectMapperUtil;
-import com.readtogether.review.entity.Review;
 import com.readtogether.review.repository.ReviewRepository;
+import com.readtogether.user.entity.User;
 import com.readtogether.user.repository.UserRepository;
 import com.readtogether.user.service.UserIService;
 import org.springframework.data.domain.Page;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,6 +32,9 @@ import java.util.stream.Collectors;
 
 @Service
 public class BookService implements BookIService {
+
+    private static final String ADMIN_USERNAME = "davichan";
+    private static final String ADMIN_EMAIL = "20242ireads0015@ifba.edu.br";
 
     private final BookRepository bookRepository;
     private final UserBookRepository userBookRepository;
@@ -130,6 +135,35 @@ public class BookService implements BookIService {
     @Transactional(readOnly = true)
     public BookGetResponseDto findById(Long id, Long meId) {
         return toResponseDto(findEntityById(id), meId);
+    }
+
+    @Override
+    @Transactional
+    public BookGetResponseDto createBook(Long meId, BookPostRequestDto request) {
+        User currentUser = userService.findEntityById(userService.requireAuthenticated(meId));
+        boolean isAdmin = ADMIN_USERNAME.equalsIgnoreCase(currentUser.getUsername())
+                || ADMIN_EMAIL.equalsIgnoreCase(currentUser.getEmail());
+        if (!isAdmin) {
+            throw BusinessException.forbidden("Apenas o administrador pode cadastrar novos livros.");
+        }
+
+        Book book = new Book();
+        book.setTitle(request.getTitle().trim());
+        book.setAuthor(request.getAuthor().trim());
+        String isbn = request.getIsbn() == null ? null : request.getIsbn().trim();
+        book.setIsbn(isbn != null && !isbn.isEmpty() ? isbn : null);
+        book.setYear(request.getYear());
+        book.setPages(request.getPages());
+        String cover = request.getCoverUrl() == null ? null : request.getCoverUrl().trim();
+        book.setCoverUrl(cover != null && !cover.isEmpty() ? cover : null);
+        String desc = request.getDescription() == null ? null : request.getDescription().trim();
+        book.setDescription(desc != null && !desc.isEmpty() ? desc : null);
+        if (request.getCategories() != null && !request.getCategories().isEmpty()) {
+            book.setCategories(new LinkedHashSet<>(request.getCategories()));
+        }
+
+        Book saved = bookRepository.save(book);
+        return toResponseDto(saved, meId);
     }
 
     @Override

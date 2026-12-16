@@ -21,7 +21,11 @@ public class UserPostRequestDto {
     private String email;
 
     @NotBlank(message = "Informe uma senha.")
-    @Size(min = 6, max = 72, message = "A senha deve ter entre 6 e 72 caracteres.")
+    @Size(min = 8, max = 72, message = "A senha deve ter entre 8 e 72 caracteres.")
+    @Pattern(
+            regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,72}$",
+            message = "A senha deve conter pelo menos 8 caracteres, uma letra maiúscula, uma minúscula, um número e um símbolo."
+    )
     private String password;
 
     public UserPostRequestDto() {}

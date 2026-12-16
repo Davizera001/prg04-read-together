@@ -17,18 +17,6 @@ import EditReviewModal from './EditReviewModal';
 import ConfirmModal from './ConfirmModal';
 import { EmptyState, ErrorState, Loading } from './StateViews';
 
-/**
- * Perfil de um leitor. Reutilizado por:
- *  - /usuarios/:username  (perfil público; botão Seguir)
- *  - /perfil              (isOwnPage: dados do usuário autenticado)
- * Editar/Excluir avaliações e "Editar Dados" aparecem apenas para o dono do perfil.
- *
- * APIs: GET /api/users/{username} | GET /api/users/me
- *       GET /api/users/{username}/reviews | GET /api/users/me/reviews
- *       GET /api/users/{username}/following
- *       POST|DELETE /api/users/{userId}/follow
- *       PUT|DELETE /api/reviews/{reviewId} | PUT /api/users/me
- */
 export default function ProfileView({ username, isOwnPage = false }) {
   const { user: me, isAuthenticated, updateUser } = useAuth();
   const navigate = useNavigate();
@@ -206,7 +194,7 @@ export default function ProfileView({ username, isOwnPage = false }) {
           <EditProfileForm
             profile={p}
             onSaved={(updated) => {
-              updateUser({ name: updated.name, bio: updated.bio });
+              updateUser({ name: updated.name, bio: updated.bio, avatarUrl: updated.avatarUrl });
               profile.setData((d) => ({ ...d, ...updated }));
             }}
           />
@@ -228,10 +216,10 @@ export default function ProfileView({ username, isOwnPage = false }) {
   );
 }
 
-// API: PUT /api/users/me   Corpo: { name, bio }
 function EditProfileForm({ profile, onSaved }) {
   const [name, setName] = useState(profile.name);
   const [bio, setBio] = useState(profile.bio || '');
+  const [avatarUrl, setAvatarUrl] = useState(profile.avatarUrl || '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -246,7 +234,11 @@ function EditProfileForm({ profile, onSaved }) {
     }
     setSaving(true);
     try {
-      const updated = await updateMe({ name: name.trim(), bio: bio.trim() });
+      const updated = await updateMe({
+        name: name.trim(),
+        bio: bio.trim(),
+        avatarUrl: avatarUrl.trim(),
+      });
       onSaved(updated);
       setSuccess('Dados atualizados.');
     } catch (err) {
@@ -258,6 +250,23 @@ function EditProfileForm({ profile, onSaved }) {
 
   return (
     <form className="rt-card p-4" onSubmit={submit} style={{ maxWidth: 640 }}>
+      <div className="d-flex align-items-center gap-3 mb-4">
+        <Avatar user={{ name, avatarUrl: avatarUrl.trim() || null }} size={64} />
+        <div className="flex-grow-1">
+          <label htmlFor="ep-avatar" className="form-label mb-1">URL da foto de perfil</label>
+          <input
+            id="ep-avatar"
+            type="url"
+            className="form-control"
+            value={avatarUrl}
+            maxLength={500}
+            onChange={(e) => setAvatarUrl(e.target.value)}
+            placeholder="https://exemplo.com/minha-foto.jpg"
+          />
+          <div className="form-text">Cole o link direto de uma imagem (ou deixe vazio para usar suas iniciais).</div>
+        </div>
+      </div>
+
       <div className="mb-3">
         <label htmlFor="ep-name" className="form-label">Nome de exibição</label>
         <input id="ep-name" className="form-control" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />

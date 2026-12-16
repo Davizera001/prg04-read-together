@@ -121,6 +121,10 @@ public class UserService implements UserIService {
         User user = findEntityById(requireAuthenticated(meId));
         user.setName(dto.getName().trim());
         user.setBio(dto.getBio() == null ? "" : dto.getBio().trim());
+        if (dto.getAvatarUrl() != null) {
+            String trimmedAvatar = dto.getAvatarUrl().trim();
+            user.setAvatarUrl(trimmedAvatar.isEmpty() ? null : trimmedAvatar);
+        }
         userRepository.save(user);
         return toResponseDto(user, meId, true);
     }

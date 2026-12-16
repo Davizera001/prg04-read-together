@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import useAsync from '../hooks/useAsync';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import useLibraryToggle from '../hooks/useLibraryToggle';
-import { getBooks } from '../services/bookService';
+import { createBook, getBooks } from '../services/bookService';
 import { getUsers } from '../services/userService';
+import { getErrorMessage } from '../services/api';
 import { CATEGORIES, PAGE_SIZE, SORT_OPTIONS } from '../constants';
 import { formatNumber } from '../utils/format';
 import BookCard from '../components/BookCard';
@@ -14,12 +16,20 @@ import { BackButton, Breadcrumbs } from '../components/PageNav';
 import { EmptyState, ErrorState, Loading } from '../components/StateViews';
 
 const DEFAULT_SORT = SORT_OPTIONS[0].value;
+const ADMIN_USERNAME = 'davichan';
+const ADMIN_EMAIL = '20242ireads0015@ifba.edu.br';
 
 export default function Books() {
   useDocumentTitle('Explorar Livros');
+  const { user } = useAuth();
   const [params, setParams] = useSearchParams();
+  const [showAddModal, setShowAddModal] = useState(false);
 
-  // Filtros ficam na URL (/livros?search=&category=&sort=&page=) — dá para compartilhar e usar "voltar".
+  const isAdmin = !!user && (
+    user.username?.toLowerCase() === ADMIN_USERNAME ||
+    user.email?.toLowerCase() === ADMIN_EMAIL
+  );
+
   const search = params.get('search') || '';
   const category = params.get('category') || 'Todos';
   const sort = params.get('sort') || DEFAULT_SORT;
@@ -38,7 +48,6 @@ export default function Books() {
     setParams(next);
   };
 
-  // Busca com pequeno atraso enquanto o usuário digita
   useEffect(() => {
     if (input === search) return undefined;
     const t = setTimeout(() => update({ search: input.trim(), page: null }), 400);
@@ -46,12 +55,10 @@ export default function Books() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [input]);
 
-  // API: GET /api/books?search=&category=&sort=&page=&size=12  -> Page<livro>
   const books = useAsync(
     () => getBooks({ page, size: PAGE_SIZE.books, search, category: category === 'Todos' ? '' : category, sort }),
     [page, search, category, sort],
   );
-  // API: GET /api/users?search=&page=0&size=6  -> leitores que combinam com a busca
   const readers = useAsync(() => (search ? getUsers({ search, page: 0, size: 6 }) : Promise.resolve(null)), [search]);
 
   const { toggle, busyId, error, clearError } = useLibraryToggle((id, value) =>
@@ -65,7 +72,14 @@ export default function Books() {
   return (
     <div className="rt-container page">
       <Breadcrumbs items={[{ label: 'Início', to: '/' }, { label: 'Explorar Livros' }]} />
-      <div className="mb-3"><BackButton to="/">Voltar para o início</BackButton></div>
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <BackButton to="/">Voltar para o início</BackButton>
+        {isAdmin && (
+          <button type="button" className="btn btn-gold btn-sm" onClick={() => setShowAddModal(true)}>
+            <i className="bi bi-plus-lg me-2" aria-hidden="true" />Novo Livro
+          </button>
+        )}
+      </div>
 
       <h1 className="page-title">Catálogo de Livros</h1>
       <p className="text-muted mb-4" aria-live="polite">
@@ -134,6 +148,126 @@ export default function Books() {
       )}
 
       {data && <Pagination page={data.number} totalPages={data.totalPages} onChange={(p) => update({ page: p + 1 })} />}
+
+      {isAdmin && showAddModal && (
+        <AddBookModal
+          onClose={() => setShowAddModal(false)}
+          onCreated={() => {
+            setShowAddModal(false);
+            books.reload();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function AddBookModal({ onClose, onCreated }) {
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [isbn, setIsbn] = useState('');
+  const [year, setYear] = useState('');
+  const [pages, setPages] = useState('');
+  const [coverUrl, setCoverUrl] = useState('');
+  const [description, setDescription] = useState('');
+  const [selectedCats, setSelectedCats] = useState(['Ficção']);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const toggleCat = (cat) => {
+    setSelectedCats((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (!title.trim() || !author.trim()) {
+      setError('Informe pelo menos o título e o autor do livro.');
+      return;
+    }
+    setSaving(true);
+    try {
+      await createBook({
+        title: title.trim(),
+        author: author.trim(),
+        isbn: isbn.trim() || null,
+        year: year ? Number(year) : null,
+        pages: pages ? Number(pages) : null,
+        coverUrl: coverUrl.trim() || null,
+        description: description.trim() || null,
+        categories: selectedCats,
+      });
+      onCreated();
+    } catch (err) {
+      setError(getErrorMessage(err));
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="modal d-block" tabIndex="-1" role="dialog" style={{ backgroundColor: 'rgba(0,0,0,0.75)' }} onClick={onClose}>
+      <div className="modal-dialog modal-lg modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+        <form className="modal-content rt-card border-secondary" onSubmit={submit}>
+          <div className="modal-header border-secondary">
+            <h5 className="modal-title"><i className="bi bi-journal-plus me-2 text-warning" />Cadastrar Novo Livro</h5>
+            <button type="button" className="btn-close btn-close-white" aria-label="Fechar" onClick={onClose} />
+          </div>
+          <div className="modal-body">
+            <div className="row g-3">
+              <div className="col-md-7">
+                <label className="form-label">Título *</label>
+                <input className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Ex: O Hobbit" />
+              </div>
+              <div className="col-md-5">
+                <label className="form-label">Autor *</label>
+                <input className="form-control" value={author} onChange={(e) => setAuthor(e.target.value)} required placeholder="Ex: J.R.R. Tolkien" />
+              </div>
+              <div className="col-md-4">
+                <label className="form-label">ISBN</label>
+                <input className="form-control" value={isbn} onChange={(e) => setIsbn(e.target.value)} placeholder="9788595084742" />
+              </div>
+              <div className="col-md-4">
+                <label className="form-label">Ano de publicação</label>
+                <input type="number" className="form-control" value={year} onChange={(e) => setYear(e.target.value)} placeholder="1937" />
+              </div>
+              <div className="col-md-4">
+                <label className="form-label">Páginas</label>
+                <input type="number" className="form-control" value={pages} onChange={(e) => setPages(e.target.value)} placeholder="336" />
+              </div>
+              <div className="col-12">
+                <label className="form-label">URL ou caminho da capa</label>
+                <input className="form-control" value={coverUrl} onChange={(e) => setCoverUrl(e.target.value)} placeholder="/images/capas/o-hobbit.jpg ou https://..." />
+              </div>
+              <div className="col-12">
+                <label className="form-label d-block">Categorias</label>
+                <div className="chips">
+                  {CATEGORIES.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      className={`chip ${selectedCats.includes(c) ? 'active' : ''}`}
+                      onClick={() => toggleCat(c)}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="col-12">
+                <label className="form-label">Sinopse</label>
+                <textarea className="form-control" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Resumo da obra..." />
+              </div>
+            </div>
+            {error && <div className="alert alert-danger mt-3 mb-0" role="alert">{error}</div>}
+          </div>
+          <div className="modal-footer border-secondary">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>Cancelar</button>
+            <button type="submit" className="btn btn-gold btn-sm" disabled={saving}>
+              {saving ? 'Salvando...' : 'Cadastrar Livro'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
